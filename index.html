@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Нови Свет — полный атлас Minecraft-сервера: Султанат, четыре пути веры, персонажи, тайны, климат, экономика и все команды.">
+  <meta name="theme-color" content="#07110c">
+  <meta property="og:title" content="НОВИ СВЕТ — атлас сервера">
+  <meta property="og:description" content="Султанат, четыре пути веры, персонажи, тайны, климат и все команды.">
+  <meta property="og:type" content="website">
+  <title>НОВИ СВЕТ — атлас сервера</title>
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="site-header" id="header">
+    <a class="brand" href="#top" aria-label="Нови Свет — на главную">
+      <span class="brand-mark">✦</span>
+      <span class="brand-text">НОВИ СВЕТ<small>атлас сервера</small></span>
+    </a>
+    <nav class="desktop-nav" aria-label="Основная навигация">
+      <a href="#start">Старт</a>
+      <a href="#sultanate">Султанат</a>
+      <a href="#faiths">Вера</a>
+      <a href="#characters">Персонажи</a>
+      <a href="#mysteries">Тайны</a>
+      <a href="#climate">Климат</a>
+      <a href="#commands">Команды</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="search-open" aria-label="Поиск по сайту" title="Поиск (Ctrl+K)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4 4"></path></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menu-toggle" aria-label="Открыть меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Мобильная навигация">
+      <a href="#start">Старт</a>
+      <a href="#sultanate">Султанат</a>
+      <a href="#faiths">Вера</a>
+      <a href="#characters">Персонажи</a>
+      <a href="#mysteries">Тайны</a>
+      <a href="#climate">Климат</a>
+      <a href="#commands">Команды</a>
+      <a href="#admin">Админу</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-stars" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <p class="eyebrow reveal">Minecraft · Purpur 26.2 · сезон «Нови Свет»</p>
+        <h1 class="reveal">НОВИ<br><span>СВЕТ</span></h1>
+        <p class="hero-lead reveal">Султанат, четыре пути веры и земля, которая не прощает безделья. Полный атлас: территории, экономика, персонажи, тайны, климат и каждая команда.</p>
+        <div class="hero-actions reveal">
+          <a class="btn btn-gold" href="#start">Начать путь <span>→</span></a>
+          <a class="btn btn-ghost" href="#commands">Все команды</a>
+        </div>
+        <div class="hero-stats reveal">
+          <div><strong>4 + нейтрал</strong><span>пути веры</span></div>
+          <div><strong>128</strong><span>радиус города</span></div>
+          <div><strong>3–30</strong><span>суток до звездопада</span></div>
+          <div><strong>18</strong><span>жителей на город</span></div>
+        </div>
+      </div>
+      <svg class="dunes" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 180 C 180 100, 360 230, 540 170 C 720 110, 880 220, 1080 160 C 1240 110, 1360 170, 1440 140 L1440 260 L0 260 Z" fill="rgba(9,20,14,.55)"></path>
+        <path d="M0 215 C 210 150, 390 250, 620 205 C 850 160, 1020 245, 1220 200 C 1340 175, 1410 190, 1440 185 L1440 260 L0 260 Z" fill="rgba(7,15,11,.8)"></path>
+      </svg>
+      <a class="scroll-hint" href="#start" aria-label="Листать вниз"><span></span></a>
+    </section>
+
+    <section class="section intro" id="start">
+      <div class="section-head reveal">
+        <span class="section-num">01</span>
+        <div>
+          <p class="kicker">Первые шаги</p>
+          <h2>С чего начать</h2>
+        </div>
+      </div>
+      <div class="intro-grid">
+        <div class="intro-copy reveal">
+          <p class="lead">Ты просыпаешься в <strong>Нови Свете</strong> без выбранной веры. Первые три игровых дня — время подумать: азан, угасание Имана и харам не действуют. Дальше решаешь, кем быть: мусульманином, православным, буддистом, светским — или остаться нейтральным.</p>
+          <p>Султанат — не приват и не фракция с щитами. Это город вокруг точки основания: радиус <strong>128</strong> блоков, высота <strong>±64</strong>. Внутри работают приказы, склады, экономика и найм. Стены — для тактики; налётчики всё равно найдут лазейку.</p>
+          <div class="callout callout-gold">
+            <strong>Главное правило</strong>
+            <span>Сначала еда и кров, потом армия. Город без Амбара голодает быстрее, чем его захватывают.</span>
+          </div>
+        </div>
+        <ol class="steps reveal">
+          <li><span class="step-num">01</span><div><strong>Выбери путь</strong><p>Открой <code>/religion</code>. Нейтрал не штрафует, но и не даёт сил пути.</p></div></li>
+          <li><span class="step-num">02</span><div><strong>Оснуй Султанат</strong><p><code>/sultan create &lt;название&gt;</code> — минимум 260 блоков до чужого центра.</p></div></li>
+          <li><span class="step-num">03</span><div><strong>Поставь склады</strong><p>Два сундука: <code>/sultan setbarn</code> и <code>/sultan settreasury</code>. Засыпь еду и камень.</p></div></li>
+          <li><span class="step-num">04</span><div><strong>Приведи жителей</strong><p>Фермер, рабочий, торговец, янычар. Кровати — в радиусе 48 и по высоте ±32.</p></div></li>
+          <li><span class="step-num">05</span><div><strong>Дай городу жизнь</strong><p>Захвати деревню, отбей налёт, найди звездопад и тайны мира.</p></div></li>
+        </ol>
+      </div>
+      <div class="quick-cards reveal">
+        <a class="quick-card" href="#sultanate"><span class="qc-icon">⌂</span><strong>Султанат</strong><span>Территории, роли, экономика, налёты</span></a>
+        <a class="quick-card" href="#faiths"><span class="qc-icon">✦</span><strong>Пути веры</strong><span>Ислам, православие, буддизм, светский</span></a>
+        <a class="quick-card" href="#characters"><span class="qc-icon">☾</span><strong>Персонажи</strong><span>Колбиджон, Серафим, Тарик, Иблис</span></a>
+        <a class="quick-card" href="#mysteries"><span class="qc-icon">✧</span><strong>Тайны</strong><span>Монолит, Живая Вода, Бездна, звездопад</span></a>
+      </div>
+    </section>
+
+    <section class="section" id="sultanate">
+      <div class="section-head reveal">
+        <span class="section-num">02</span>
+        <div>
+          <p class="kicker">Город, а не приват</p>
+          <h2>Султанат</h2>
+        </div>
+      </div>
+      <div class="split">
+        <div class="reveal">
+          <p class="lead">Султанат — это цилиндр вокруг точки основания. Центр фиксируется навсегда, границы не отображаются, блоки не защищены. Всё «своё» определяется радиусом и высотой.</p>
+          <p>Внутри радиуса жители получают имена и профессии, работают приказы, ставятся вышки и тикает экономика. Захваченная деревня — отдельная точка дани, а не район города.</p>
+          <div class="stat-row">
+            <div><strong>128</strong><span>радиус</span></div>
+            <div><strong>±64</strong><span>высота</span></div>
+            <div><strong>260</strong><span>между городами</span></div>
+            <div><strong>160</strong><span>между деревнями</span></div>
+          </div>
+        </div>
+        <div class="map-card reveal">
+          <svg viewBox="0 0 360 300" class="territory-map" role="img" aria-label="Схема радиуса Султаната">
+            <defs>
+              <radialGradient id="cityGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#d4a94e" stop-opacity=".22"/>
+                <stop offset="100%" stop-color="#d4a94e" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="180" cy="150" r="122" fill="url(#cityGlow)"></circle>
+            <circle cx="180" cy="150" r="118" fill="none" stroke="#d4a94e" stroke-opacity=".55" stroke-dasharray="5 6"></circle>
+            <circle cx="180" cy="150" r="44" fill="none" stroke="#7fb08a" stroke-opacity=".8" stroke-dasharray="4 4"></circle>
+            <line x1="42" y1="150" x2="318" y2="150" stroke="#d4a94e" stroke-opacity=".18"></line>
+            <line x1="180" y1="12" x2="180" y2="288" stroke="#d4a94e" stroke-opacity=".18"></line>
+            <circle cx="180" cy="150" r="4" fill="#f0e3c2"></circle>
+            <circle cx="236" cy="102" r="4" fill="#d4a94e"></circle>
+            <circle cx="140" cy="192" r="4" fill="#7fb08a"></circle>
+            <circle cx="270" cy="190" r="4" fill="#b56a4a"></circle>
+            <text x="180" y="142" text-anchor="middle" class="map-label">центр</text>
+            <text x="180" y="30" text-anchor="middle" class="map-label gold">128 — город</text>
+            <text x="180" y="118" text-anchor="middle" class="map-label green">48 — кровати</text>
+            <text x="246" y="98" class="map-label">амбар</text>
+            <text x="84" y="196" class="map-label">казна</text>
+            <text x="278" y="186" class="map-label red">вышка</text>
+          </svg>
+          <p class="map-caption">Схема: город 128, кровати 48. Высота ±64 на схеме не показана.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <article class="card reveal">
+          <span class="card-kicker">Роли</span>
+          <h3>Кто чем правит</h3>
+          <ul class="list">
+            <li><strong>SULTAN</strong> — всё: склады, найм, захват, вера города, должности.</li>
+            <li><strong>VIZIER</strong> — склады, найм, захват, советник. Не меняет веру и роли.</li>
+            <li><strong>AGA</strong> — то же, что визирь: гарнизон и склады.</li>
+            <li><strong>CITIZEN</strong> — живёт и работает; команд не имеет.</li>
+          </ul>
+        </article>
+        <article class="card reveal">
+          <span class="card-kicker">Склады</span>
+          <h3>Амбар и Казна</h3>
+          <p>Амбар — еда, булыжник, ремонт. Казна — изумруды. Оба назначаются взглядом на сундук в 6 блоках.</p>
+          <ul class="list compact">
+            <li>Чужой или двойной сундук не пройдёт проверку.</li>
+            <li>Амбар открыт жителям города, Казна — только руководству.</li>
+            <li>Воронки из городских складов заблокированы.</li>
+          </ul>
+        </article>
+        <article class="card reveal">
+          <span class="card-kicker">Экономика</span>
+          <h3>90 секунд</h3>
+          <p>Тик идёт, только если игрок в 160 блоках. Фермеры дают хлеб, торговцы — изумруды, данники — дань.</p>
+          <ul class="list compact">
+            <li>Еда: <code>max(1, (жители + янычари) / 2)</code>.</li>
+            <li>Накормлены: доверие +2. Голод: −6.</li>
+            <li>Лимит: 3 данника и 3 торговца в доходе.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="split reverse">
+        <div class="reveal">
+          <h3>Захват и налёты</h3>
+          <p><strong>Захват деревни:</strong> минимум 2 жителя рядом, деревня вне 128 от города и не ближе 160 к уже захваченной. Три Стража Деревни, пять минут, любая смерть стража засчитывается. Награда: +1 данник и 2 изумруда каждые 90 секунд.</p>
+          <p><strong>Налёт:</strong> при 5+ жителях, шанс 1/14 за тик. Четыре моба примерно в 51 блоке от центра: поборник и три разбойника. Стены не останавливают спавн и не ломаются. Янычари — обычные жители: 20 HP, без брони.</p>
+          <div class="callout callout-red">
+            <strong>Не строй армию раньше еды</strong>
+            <span>Янычар ест вместе со всеми. Город с тремя стражами и пустым Амбаром теряет доверие за несколько тиков.</span>
+          </div>
+        </div>
+        <div class="panel reveal">
+          <div class="panel-row"><span>Доверие на старте</span><strong>50</strong></div>
+          <div class="panel-row"><span>Рост населения</span><strong>доверие ≥ 40</strong></div>
+          <div class="panel-row"><span>Лимит жителей</span><strong>18</strong></div>
+          <div class="panel-row"><span>Шанс роста</span><strong>25% / тик</strong></div>
+          <div class="panel-row"><span>Налёт</span><strong>5+ жителей</strong></div>
+          <div class="panel-row"><span>Спавн налёта</span><strong>≈51 блок</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faiths">
+      <div class="section-head reveal">
+        <span class="section-num">03</span>
+        <div>
+          <p class="kicker">Свет, закон и тишина</p>
+          <h2>Пути веры</h2>
+        </div>
+      </div>
+      <p class="section-lead reveal">Новый игрок начинает нейтральным. Первые три игровых дня — окно выбора: без азана, угасания и харама. Потом — один из четырёх путей. Смена пути раз в час, при отрицательном статусе сначала искупление.</p>
+
+      <div class="tabs reveal" role="tablist" aria-label="Пути веры">
+        <button class="tab active" role="tab" aria-selected="true" data-tab="neutral"><span>◌</span> Нейтрал</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="islam"><span>☪</span> Ислам</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="orthodox"><span>✝</span> Православие</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="buddhism"><span>☸</span> Буддизм</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="secular"><span>⚖</span> Светский</button>
+      </div>
+
+      <div class="tab-panels reveal">
+        <article class="tab-panel active" data-panel="neutral">
+          <div class="path-head">
+            <span class="path-icon">◌</span>
+            <div><p class="card-kicker">Путь не выбран</p><h3>Нейтральный старт</h3></div>
+            <span class="pill">3 игровых дня</span>
+          </div>
+          <p>Ты не мусульманин, не православный, не буддист и не светский. Азан, угасание Имана и харам не действуют. В статусе виден обратный отсчёт; после дедлайна приходит напоминание, но авто-выбора нет.</p>
+          <div class="path-grid">
+            <div><span>Плюсы</span><strong>Нет штрафов, можно присмотреться</strong></div>
+            <div><span>Минусы</span><strong>Нет сил и рангов пути</strong></div>
+            <div><span>Выбор</span><strong><code>/religion</code></strong></div>
+            <div><span>Мат</span><strong>Разрешён</strong></div>
+          </div>
+        </article>
+
+        <article class="tab-panel" data-panel="islam">
+          <div class="path-head">
+            <span class="path-icon green">☪</span>
+            <div><p class="card-kicker">Строгий путь</p><h3>Ислам</h3></div>
+            <span class="pill">Иман</span>
+          </div>
+          <p>Намаз, Мечети, Рамадан, Коран, Тасбих. Харам запрещён, Иман угасает без веры. Ветка Света ведёт к Алиму, ветка Тьмы — к Архи-Шайтану.</p>
+          <div class="path-grid">
+            <div><span>Испытание</span><strong>6 изум., 2 золота, 5+ XP, 5+ мобов</strong></div>
+            <div><span>Ранги</span><strong>Путник → Праведник → Муджахид → Хафиз → Алим</strong></div>
+            <div><span>Учитель</span><strong>Колбиджон</strong></div>
+            <div><span>Мат</span><strong>Запрещён</strong></div>
+          </div>
+          <p class="fine">Штраф за мат: мут 60 секунд, молния, урон и −5 Имана.</p>
+        </article>
+
+        <article class="tab-panel" data-panel="orthodox">
+          <div class="path-head">
+            <span class="path-icon gold">✝</span>
+            <div><p class="card-kicker">Путь Милосердия и Поста</p><h3>Православие</h3></div>
+            <span class="pill">Благочестие</span>
+          </div>
+          <p>Свинина разрешена, но постный день — без мяса. Ночью вне Церкви и Мечети появляется Бес Искуситель. Покаяние, крестик, кулич и Стяг Церкви.</p>
+          <div class="path-grid">
+            <div><span>Испытание</span><strong>6 изум., 1 золото, 3 хлеба, 5+ XP, 5+ мобов</strong></div>
+            <div><span>Ранги</span><strong>Оглашенный → Прихожанин → Праведный → Подвижник → Святой Старец</strong></div>
+            <div><span>Учитель</span><strong>Отец Серафим</strong></div>
+            <div><span>Мат</span><strong>Запрещён</strong></div>
+          </div>
+          <p class="fine">Штраф за мат: мут 60 секунд, молния, урон и минус Благочестие.</p>
+        </article>
+
+        <article class="tab-panel" data-panel="buddhism">
+          <div class="path-head">
+            <span class="path-icon amber">☸</span>
+            <div><p class="card-kicker">Срединный путь</p><h3>Буддизм</h3></div>
+            <span class="pill">Карма</span>
+          </div>
+          <p>Созерцание, карма и отказ от крайностей. Нет угасания от бездействия, но и нет пассивного роста. Карма растёт через <code>/meditate</code>: восемь секунд неподвижности, +5 Кармы и Регенерация.</p>
+          <div class="path-grid">
+            <div><span>Испытание</span><strong>8 изум., 4 кувшинки, 1 золото, 5+ XP, 5+ мобов</strong></div>
+            <div><span>Ранги</span><strong>Ищущий → Мирянин → Созерцатель → Монах → Бодхисаттва → Просветлённый</strong></div>
+            <div><span>Учитель</span><strong>Пока нет NPC — путь через меню</strong></div>
+            <div><span>Мат</span><strong>Разрешён</strong></div>
+          </div>
+          <p class="fine">На 60 Кармы — −20% урона от монстров. На 35 — Сопротивление после медитации, на 85 — Регенерация II, на 100 — Удача I + Сопротивление I.</p>
+        </article>
+
+        <article class="tab-panel" data-panel="secular">
+          <div class="path-head">
+            <span class="path-icon silver">⚖</span>
+            <div><p class="card-kicker">Воля и Меч</p><h3>Светский путь</h3></div>
+            <span class="pill">Доблесть</span>
+          </div>
+          <p>Без молитв и чудес. Доблесть растёт от боёв, руды и службы Султанату, угасает в безделье. На 100 — Великий Полководец.</p>
+          <div class="path-grid">
+            <div><span>Испытание</span><strong>16 изум., 4 железа, компас, 6+ XP, 8+ мобов</strong></div>
+            <div><span>Ранги</span><strong>Вольный → Дружинник → Ветеран → Стратег → Полководец</strong></div>
+            <div><span>Учитель</span><strong>Магистр Тарик</strong></div>
+            <div><span>Мат</span><strong>Разрешён</strong></div>
+          </div>
+          <p class="fine">Доблесть падает от смерти, простоя и преступлений. Изгой не может сменить путь, пока не искупит вину.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="characters">
+      <div class="section-head reveal">
+        <span class="section-num">04</span>
+        <div>
+          <p class="kicker">Голоса мира</p>
+          <h2>Персонажи</h2>
+        </div>
+      </div>
+      <p class="section-lead reveal">Четыре главных НПС ведут свои пути, торгуют и говорят через ИИ. Нажми на карточку, чтобы открыть полное досье.</p>
+      <div class="character-grid">
+        <button class="character reveal" data-character="kolbidjon">
+          <span class="char-symbol green">☪</span>
+          <span class="char-role">Ислам · Шатёр / Золотой Алтарь</span>
+          <strong>Колбиджон</strong>
+          <span class="char-line">«Салам алейкум, путник. Садись, чай уже горячий.»</span>
+          <span class="char-more">Открыть досье →</span>
+        </button>
+        <button class="character reveal" data-character="seraphim">
+          <span class="char-symbol gold">✝</span>
+          <span class="char-role">Православие · Северная Часовня</span>
+          <strong>Отец Серафим</strong>
+          <span class="char-line">«Свет не спорит. Свет просто светит.»</span>
+          <span class="char-more">Открыть досье →</span>
+        </button>
+        <button class="character reveal" data-character="tarik">
+          <span class="char-symbol silver">⚖</span>
+          <span class="char-role">Светский путь · Султанат</span>
+          <strong>Магистр Тарик</strong>
+          <span class="char-line">«Запиши. Если не записал — этого не было.»</span>
+          <span class="char-more">Открыть досье →</span>
+        </button>
+        <button class="character reveal" data-character="iblis">
+          <span class="char-symbol red">☾</span>
+          <span class="char-role">Тьма · Тёмное Святилище</span>
+          <strong>Отступник Иблиса</strong>
+          <span class="char-line">«Свет — это всего лишь хорошо освещённая клетка.»</span>
+          <span class="char-more">Открыть досье →</span>
+        </button>
+      </div>
+      <div class="card reveal inhabitants">
+        <div>
+          <span class="card-kicker">Не только герои</span>
+          <h3>Именные жители</h3>
+          <p>Юсуф, Хасан, Ибрагим, Сулейман, Карим, Тимур, Мустафа, Дауд, Омар, Исмаил, Ахмад, Салим, Рашид, Халил, Али, Мансур. У каждого — имя, профессия и голос, который отвечает по роли.</p>
+        </div>
+        <div class="name-cloud" aria-hidden="true">
+          <span>Юсуф</span><span>Хасан</span><span>Ибрагим</span><span>Сулейман</span><span>Карим</span><span>Тимур</span><span>Мустафа</span><span>Дауд</span><span>Омар</span><span>Исмаил</span><span>Ахмад</span><span>Салим</span><span>Рашид</span><span>Халил</span><span>Али</span><span>Мансур</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="mysteries">
+      <div class="section-head reveal">
+        <span class="section-num">05</span>
+        <div>
+          <p class="kicker">Четыре тайны и одна звезда</p>
+          <h2>Тайны и лор</h2>
+        </div>
+      </div>
+      <div class="grid-2">
+        <article class="card mystery reveal">
+          <span class="mystery-num">I</span>
+          <h3>Монолит Ветров</h3>
+          <p>Столб из аметиста, песчаника и магнетита. Подойди в семи блоках и скажи в чат: <code>Свет ведёт путника</code>.</p>
+          <p class="reward">Награда: Компас Древних — указывает на активный звездопад или ближайшую тайну.</p>
+        </article>
+        <article class="card mystery reveal">
+          <span class="mystery-num">II</span>
+          <h3>Чудо Живой Воды</h3>
+          <p>Брось в воду или к котлу <strong>1 изумруд</strong> и <strong>1 яблоко</strong>. Через пару секунд вода ответит.</p>
+          <p class="reward">Награда: 2 золотых яблока. Один раз на игрока.</p>
+        </article>
+        <article class="card mystery reveal">
+          <span class="mystery-num">III</span>
+          <h3>Тайный Договор Бездны</h3>
+          <p>На синий Костёр Душ выбрось <strong>4 медных слитка</strong> и <strong>1 гнилую плоть</strong>.</p>
+          <p class="reward">Награда: Печать Тени — невидимость на 12 секунд, откат 3 минуты.</p>
+        </article>
+        <article class="card mystery reveal starfall-card">
+          <span class="mystery-num">IV</span>
+          <h3>Звёздный Знак</h3>
+          <p>Раз в <strong>3–30 игровых суток</strong> ночью в 35–75 блоках падает светящийся кристалл. Живёт 5 минут; Компас Древних ведёт к нему.</p>
+          <p class="reward">Каждый раз: Звёздный Знак (рывок + медленное падение), редкий дар и 5–12 уровней. Каждый игрок — один раз за падение, но каждое новое падение снова даёт награду.</p>
+        </article>
+      </div>
+
+      <div class="lore reveal">
+        <div class="lore-head">
+          <p class="kicker">Летопись</p>
+          <h3>Что помнит Нови Свет</h3>
+        </div>
+        <div class="timeline">
+          <div class="tl-item"><span>I</span><div><strong>Первый рассвет</strong><p>Мир проснулся без карт и без законов. Четыре ветра принесли семена веры, но ни одна не пустила корней до первого города.</p></div></div>
+          <div class="tl-item"><span>II</span><div><strong>Камень основания</strong><p>Султан вбил в землю первый колышек. С этого блока город растёт на 128 шагов в стороны и на 64 — вверх и вниз. Кто ушёл дальше, тот уже не подданный.</p></div></div>
+          <div class="tl-item"><span>III</span><div><strong>Четыре пути</strong><p>Ислам пришёл с караваном, православие — с северным колоколом, буддизм — с тишиной у воды, светский путь — с мечом и расчётом. Нейтрал остался тем, кто ещё слушает.</p></div></div>
+          <div class="tl-item"><span>IV</span><div><strong>Тень под медью</strong><p>Отступник Иблиса нашёл трещину в мире и построил святилище из чёрного камня. С тех пор медь шепчет, а костры душ не гаснут.</p></div></div>
+          <div class="tl-item"><span>V</span><div><strong>Звёздный свет</strong><p>Раз в несколько недель небо режет белая полоса. Упавший кристалл светится пять минут — достаточно, чтобы добежать, и мало, чтобы решить, кому он нужен.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="climate">
+      <div class="section-head reveal">
+        <span class="section-num">06</span>
+        <div>
+          <p class="kicker">Вес, жара и холод</p>
+          <h2>Климат и броня</h2>
+        </div>
+      </div>
+      <div class="split">
+        <div class="reveal">
+          <p class="lead">Броня имеет вес. Чем тяжелее сет, тем хуже вода, спринт и жара. Кольчуга — походная броня Султаната; алмаз и незерит — для боя, а не для прогулки по пустыне.</p>
+          <table class="clean-table">
+            <thead><tr><th>Снаряжение</th><th>Вес / часть</th><th>Вода</th><th>Жара</th></tr></thead>
+            <tbody>
+              <tr><td>Без брони, кожа, плавки</td><td>0</td><td>Свободно</td><td>Нет</td></tr>
+              <tr><td>Кольчуга</td><td>1</td><td>Почти не тянет</td><td>Нет</td></tr>
+              <tr><td>Железо / золото</td><td>2</td><td>Тянет при весе 5+</td><td>Перегрев</td></tr>
+              <tr><td>Алмаз / незерит</td><td>3</td><td>Тянет ко дну</td><td>Сильный перегрев</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="climate-panels reveal">
+          <div class="climate-card heat">
+            <span class="climate-icon">☀</span>
+            <h3>Жара</h3>
+            <p>Порог биома <strong>1.5</strong>, минимальный вес <strong>6</strong>. Тюбетейка режет прирост вдвое, но не отменяет. От 60% — Усталость, на 100% — урон.</p>
+            <div class="bar"><span style="width:60%"></span></div>
+            <small>Охлаждают: вода, зелья, тень, ночь, Мечеть/Церковь, кольчуга.</small>
+          </div>
+          <div class="climate-card cold">
+            <span class="climate-icon">❄</span>
+            <h3>Холод</h3>
+            <p>Порог <strong>0.15</strong> или высота <strong>145</strong>. Крыша снижает прирост вдвое, но не греет. Нужен тулуп (+2), две кожаные части или огонь.</p>
+            <div class="bar"><span style="width:55%"></span></div>
+            <small>Греют: костёр, факел, печь, лава, огонь, горячая еда, Мечеть/Церковь.</small>
+          </div>
+        </div>
+      </div>
+      <div class="grid-3">
+        <article class="card reveal"><span class="card-kicker">Вода</span><h3>Джаггернаут</h3><p>При весе 5+ тянет на дно и вешает Замедление. Плавки при весе ≤1 дают Грацию Дельфина.</p></article>
+        <article class="card reveal"><span class="card-kicker">Спринт</span><h3>Выносливость</h3><p>При весе 10+ спринт жрёт сытость. Ветеран светского пути снижает расход на 30%.</p></article>
+        <article class="card reveal"><span class="card-kicker">Крафт</span><h3>Кольчуга</h3><p>Шлем <code>NIN / I I</code>, нагрудник <code>I I / NIN / INI</code>, поножи <code>NIN / I I / N N</code>, ботинки <code>N N / I I</code>. <code>I</code> — железный слиток, <code>N</code> — самородок.</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="commands">
+      <div class="section-head reveal">
+        <span class="section-num">07</span>
+        <div>
+          <p class="kicker">Всё, что можно ввести</p>
+          <h2>Команды</h2>
+        </div>
+      </div>
+      <div class="commands-toolbar reveal">
+        <div class="search-field">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4 4"></path></svg>
+          <input type="search" id="command-search" placeholder="Найти команду: sultan, meditate, религия…" autocomplete="off">
+        </div>
+        <div class="filters" id="command-filters">
+          <button class="filter active" data-filter="all">Все</button>
+          <button class="filter" data-filter="faith">Вера</button>
+          <button class="filter" data-filter="sultanate">Султанат</button>
+          <button class="filter" data-filter="world">Мир</button>
+          <button class="filter" data-filter="admin">Админ</button>
+        </div>
+      </div>
+      <div class="table-wrap reveal">
+        <table class="command-table">
+          <thead><tr><th>Команда</th><th>Что делает</th><th>Категория</th><th></th></tr></thead>
+          <tbody id="command-body"></tbody>
+        </table>
+        <p class="empty-state" id="command-empty" hidden>Ничего не найдено. Попробуй «sultan», «вера» или «звездопад».</p>
+      </div>
+    </section>
+
+    <section class="section" id="admin">
+      <div class="section-head reveal">
+        <span class="section-num">08</span>
+        <div>
+          <p class="kicker">Для тех, кто держит сервер</p>
+          <h2>Админу</h2>
+        </div>
+      </div>
+      <div class="grid-2">
+        <article class="card reveal">
+          <span class="card-kicker">Права</span>
+          <h3>Permission-узлы</h3>
+          <table class="clean-table compact-table">
+            <tbody>
+              <tr><td><code>kolbidjon.admin</code></td><td>Административные команды, обход правил</td></tr>
+              <tr><td><code>kolbidjon.city.admin</code></td><td>Управление любым Султанатом</td></tr>
+              <tr><td><code>kolbidjon.moderator</code></td><td>Модераторские действия</td></tr>
+            </tbody>
+          </table>
+          <p class="fine">OP получает их по умолчанию. Остальным выдавай точечно, а не полный OP.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card-kicker">Конфиг</span>
+          <h3>Что крутить</h3>
+          <table class="clean-table compact-table">
+            <tbody>
+              <tr><td><code>sultanate.city-radius</code></td><td>128</td></tr>
+              <tr><td><code>sultanate.city-height</code></td><td>64</td></tr>
+              <tr><td><code>sultanate.max-vassals</code></td><td>3</td></tr>
+              <tr><td><code>religion.neutral-days</code></td><td>3</td></tr>
+              <tr><td><code>mystery.starfall.min-days</code></td><td>3</td></tr>
+              <tr><td><code>climate.heat-temperature</code></td><td>1.5</td></tr>
+              <tr><td><code>ai.max_concurrent</code></td><td>2</td></tr>
+            </tbody>
+          </table>
+        </article>
+      </div>
+      <div class="callout callout-green reveal">
+        <strong>Порядок обновления</strong>
+        <span>Бэкап <code>plugins/KolbidjonPlugin/</code> и мира → сборка → локальный smoke-тест → загрузка jar → рестарт при 0 игроков → проверка <code>latest.log</code> и <code>/sultan info</code>. Конфиг пишется атомарно, новые ключи добавляются при старте.</span>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="section-head reveal">
+        <span class="section-num">09</span>
+        <div>
+          <p class="kicker">Коротко о важном</p>
+          <h2>FAQ</h2>
+        </div>
+      </div>
+      <div class="faq-list reveal">
+        <details><summary>Это приват? Мой город защищён?</summary><p>Нет. Радиус — зона логики, а не защита блоков. Чужие могут строиться внутри; защищены только зоны Мечетей и Церквей (25 блоков, PvP/мобы/взрывы).</p></details>
+        <details><summary>Можно ли играть без веры?</summary><p>Да. Нейтрал — полноценное состояние. Первые 3 игровых дня нет штрафов; после дедлайна приходит напоминание, но путь можно выбрать позже.</p></details>
+        <details><summary>Кому нельзя материться?</summary><p>Только мусульманам и православным. Нейтральные, буддисты и светские ругаются без мута и штрафа.</p></details>
+        <details><summary>Как сменить веру?</summary><p><code>/religion</code>, испытание, раз в час. При отрицательном статусе сначала <code>/tawba</code>, <code>/prayer penance</code> или <code>/religion redeem</code>.</p></details>
+        <details><summary>Почему кровати не считаются?</summary><p>Они должны быть в радиусе 48 и по высоте ±32 от центра, в загруженном чанке. Сканер берёт tile entities; аварийный обход ограничен 24×16.</p></details>
+        <details><summary>Можно ли захватить чужой Султанат?</summary><p>Нет. Захватываются только деревни: 2+ жителя, вне 128 от города, не ближе 160 к другой захваченной, три Стража Деревни.</p></details>
+        <details><summary>Когда падает звезда?</summary><p>Раз в 3–30 игровых суток (≈1–10 часов), только ночью. Кристалл живёт 5 минут; награда повторяется от падения к падению.</p></details>
+        <details><summary>Будет ли буддийский НПС?</summary><p>Пока нет: путь доступен через <code>/religion</code> и <code>/meditate</code>. Лама — следующий кандидат в обновление.</p></details>
+      </div>
+    </section>
+
+    <section class="section" id="changelog">
+      <div class="section-head reveal">
+        <span class="section-num">10</span>
+        <div>
+          <p class="kicker">Что уже сделано</p>
+          <h2>Хроника обновлений</h2>
+        </div>
+      </div>
+      <div class="changelog reveal">
+        <div class="log-item"><span class="log-tag">hardening</span><div><strong>Права, склады, экономика, ИИ, конфиг</strong><p>Permission-узлы, защита Казны и Амбара, лимиты данников и торговцев, ключ ИИ из env, атомарная запись конфига, ограничение скана кроватей.</p></div></div>
+        <div class="log-item"><span class="log-tag">neutral</span><div><strong>Настоящий нейтральный старт</strong><p><code>Faith.NONE</code>, три игровых дня на выбор, обратный отсчёт, запрет молитв до выбора, миграция старых игроков в ислам.</p></div></div>
+        <div class="log-item"><span class="log-tag">climate</span><div><strong>Климат стал климатом</strong><p>Тюбетейка и крыша больше не дают иммунитет; пороги вынесены в <code>climate.*</code>; кольчуга осталась походной броней.</p></div></div>
+        <div class="log-item"><span class="log-tag">buddhism</span><div><strong>Буддизм и точечный анти-мат</strong><p>Четвёртый путь с Кармой и <code>/meditate</code>; мат запрещён только исламу и православию, остальным — можно.</p></div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand"><span>✦</span> НОВИ СВЕТ</div>
+    <p>Атлас сервера. Механики — по текущей сборке; лор — художественный слой, а не обещание контента.</p>
+    <div class="footer-links">
+      <a href="#commands">Команды</a>
+      <a href="#faq">FAQ</a>
+      <a href="#admin">Админу</a>
+      <a href="#top">Наверх ↑</a>
+    </div>
+  </footer>
+
+  <div class="search-overlay" id="search-overlay" hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title">
+      <div class="search-top">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4 4"></path></svg>
+        <input id="site-search" type="search" placeholder="Искать раздел, команду, персонажа…" autocomplete="off">
+        <button class="icon-btn" id="search-close" aria-label="Закрыть поиск">✕</button>
+      </div>
+      <p class="search-hint" id="search-title">Enter — перейти, Esc — закрыть</p>
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="character-modal" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-name">
+      <button class="modal-close" data-close-modal aria-label="Закрыть">✕</button>
+      <div class="modal-symbol" id="modal-symbol">☪</div>
+      <p class="card-kicker" id="modal-role">Ислам</p>
+      <h3 id="modal-name">Колбиджон</h3>
+      <p class="modal-quote" id="modal-quote"></p>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
