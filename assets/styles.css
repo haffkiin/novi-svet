@@ -537,6 +537,16 @@ strong { color: var(--sand); font-weight: 600; }
 .inhabitants { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 16px; align-items: center; }
 .name-cloud { display: flex; flex-wrap: wrap; gap: 7px; }
 .name-cloud span { padding: 5px 9px; border: 1px solid var(--line); border-radius: 999px; font-family: var(--mono); font-size: 10px; color: var(--sand-dim); }
+.relics { margin-top: 16px; }
+.relics-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; margin-bottom: 8px; }
+.relic-table-wrap { overflow: auto; margin-top: 8px; }
+.relic-table { min-width: 720px; margin: 0; }
+.relic-table td, .relic-table th { padding: 9px 10px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 16px; }
+.mini-card { padding: 18px; border: 1px solid var(--line); border-radius: 12px; background: rgba(10, 22, 15, .4); }
+.mini-card span { display: block; font-family: var(--mono); font-size: 8px; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin-bottom: 7px; }
+.mini-card strong { display: block; color: var(--sand); font-size: 14px; margin-bottom: 4px; }
+.mini-card p { margin: 0; font-size: 11.5px; color: var(--muted); line-height: 1.45; }
 
 /* ---------- mysteries ---------- */
 .mystery { min-height: 230px; }
@@ -713,6 +723,7 @@ input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; appe
   .intro-grid, .split, .split.reverse, .lore { grid-template-columns: 1fr; }
   .quick-cards { grid-template-columns: repeat(2, 1fr); }
   .grid-3 { grid-template-columns: 1fr 1fr; }
+  .grid-4 { grid-template-columns: 1fr 1fr; }
   .grid-3 .card:last-child { grid-column: span 2; }
   .character-grid { grid-template-columns: 1fr; }
   .inhabitants { grid-template-columns: 1fr; }
@@ -733,6 +744,7 @@ input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; appe
   .section-num { padding-top: 9px; }
   .section-lead { font-size: 15px; }
   .quick-cards, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+  .grid-4 { grid-template-columns: 1fr; }
   .grid-3 .card:last-child { grid-column: auto; }
   .stat-row { grid-template-columns: 1fr 1fr; }
   .tabs { gap: 4px; }
