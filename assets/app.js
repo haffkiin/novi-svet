@@ -142,22 +142,58 @@ const searchSections = [
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+const pageRegions = [$("#header"), $("main"), $(".site-footer")].filter(Boolean);
+function setPageInert(value) {
+  pageRegions.forEach((el) => { el.inert = value; });
+}
+function trapFocus(container, event) {
+  if (event.key !== "Tab") return;
+  const items = $$('a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])', container)
+    .filter((el) => el.offsetParent !== null);
+  if (!items.length) return;
+  const first = items[0];
+  const last = items[items.length - 1];
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
+}
 
 /* ---------- header ---------- */
 const header = $("#header");
 const menuToggle = $("#menu-toggle");
 const mobileNav = $("#mobile-nav");
-window.addEventListener("scroll", () => {
+const scrollProgress = $("#scroll-progress");
+function updateScrollUi() {
   header.classList.toggle("scrolled", window.scrollY > 24);
-}, { passive: true });
+  if (scrollProgress) {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0;
+    scrollProgress.style.width = pct + "%";
+  }
+}
+window.addEventListener("scroll", updateScrollUi, { passive: true });
+window.addEventListener("resize", updateScrollUi, { passive: true });
+updateScrollUi();
 menuToggle?.addEventListener("click", () => {
   const open = mobileNav.classList.toggle("open");
   menuToggle.setAttribute("aria-expanded", String(open));
+  menuToggle.setAttribute("aria-label", open ? "Закрыть меню" : "Открыть меню");
 });
-$$("#mobile-nav a").forEach((a) => a.addEventListener("click", () => {
+function closeMobileMenu() {
   mobileNav.classList.remove("open");
-  menuToggle.setAttribute("aria-expanded", "false");
-}));
+  menuToggle?.setAttribute("aria-expanded", "false");
+  menuToggle?.setAttribute("aria-label", "Открыть меню");
+}
+$$("#mobile-nav a").forEach((a) => a.addEventListener("click", closeMobileMenu));
+document.addEventListener("click", (e) => {
+  if (!mobileNav.classList.contains("open")) return;
+  if (header.contains(e.target)) return;
+  closeMobileMenu();
+});
 
 /* ---------- active nav ---------- */
 const navLinks = $$(".desktop-nav a");
@@ -182,14 +218,34 @@ const revealObserver = new IntersectionObserver((entries) => {
 $$(".reveal").forEach((el) => revealObserver.observe(el));
 
 /* ---------- tabs ---------- */
-$$(".tab").forEach((tab) => {
-  tab.addEventListener("click", () => {
-    const id = tab.dataset.tab;
-    $$(".tab").forEach((t) => {
-      t.classList.toggle("active", t === tab);
-      t.setAttribute("aria-selected", String(t === tab));
-    });
-    $$(".tab-panel").forEach((p) => p.classList.toggle("active", p.dataset.panel === id));
+const tabButtons = $$(".tab");
+function selectTab(tab, focus = false) {
+  const id = tab.dataset.tab;
+  tabButtons.forEach((t) => {
+    const active = t === tab;
+    t.classList.toggle("active", active);
+    t.setAttribute("aria-selected", String(active));
+    t.tabIndex = active ? 0 : -1;
+  });
+  $$(".tab-panel").forEach((p) => p.classList.toggle("active", p.dataset.panel === id));
+  if (focus) tab.focus();
+}
+tabButtons.forEach((tab) => {
+  tab.tabIndex = tab.classList.contains("active") ? 0 : -1;
+  tab.addEventListener("click", () => selectTab(tab));
+});
+$$(".tabs").forEach((list) => {
+  list.addEventListener("keydown", (e) => {
+    const current = tabButtons.indexOf(document.activeElement);
+    if (current < 0) return;
+    let next = current;
+    if (e.key === "ArrowRight") next = (current + 1) % tabButtons.length;
+    else if (e.key === "ArrowLeft") next = (current - 1 + tabButtons.length) % tabButtons.length;
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = tabButtons.length - 1;
+    else return;
+    e.preventDefault();
+    selectTab(tabButtons[next], true);
   });
 });
 
@@ -197,6 +253,10 @@ $$(".tab").forEach((tab) => {
 const commandBody = $("#command-body");
 const commandSearch = $("#command-search");
 const commandEmpty = $("#command-empty");
+const copyStatus = document.createElement("div");
+copyStatus.className = "sr-only";
+copyStatus.setAttribute("aria-live", "polite");
+document.body.appendChild(copyStatus);
 let activeFilter = "all";
 
 function renderCommands() {
@@ -213,7 +273,7 @@ function renderCommands() {
       <td><code>${escapeHtml(c.cmd)}${escapeHtml(args)}</code></td>
       <td>${escapeHtml(c.desc)}</td>
       <td><span class="cmd-cat">${escapeHtml(categories[c.cat])}</span></td>
-      <td><button class="copy-btn" data-copy="${escapeHtml(c.cmd + (c.args ? " " + c.args : ""))}" aria-label="Скопировать команду" title="Скопировать">⧉</button></td>
+      <td><button class="copy-btn" data-copy="${escapeHtml(c.cmd + (c.args ? " " + c.args : ""))}" aria-label="Скопировать ${escapeHtml(c.cmd)}" title="Скопировать">⧉</button></td>
     </tr>`;
   }).join("");
   commandEmpty.hidden = rows.length !== 0;
@@ -236,6 +296,7 @@ async function copyCommand(btn) {
   }
   btn.classList.add("copied");
   btn.textContent = "✓";
+  copyStatus.textContent = "Скопировано: " + text;
   setTimeout(() => { btn.classList.remove("copied"); btn.textContent = "⧉"; }, 1400);
 }
 
@@ -263,24 +324,208 @@ function openCharacter(id) {
   $("#modal-body").innerHTML = data.body;
   modal.hidden = false;
   document.body.classList.add("modal-open");
+  setPageInert(true);
   $(".modal-close", modal)?.focus();
 }
 
 function closeModal() {
   modal.hidden = true;
   document.body.classList.remove("modal-open");
+  setPageInert(false);
   lastFocused?.focus?.();
 }
 
 $$("[data-character]").forEach((card) => card.addEventListener("click", () => openCharacter(card.dataset.character)));
 $$("[data-close-modal]").forEach((el) => el.addEventListener("click", closeModal));
+modal.addEventListener("keydown", (e) => trapFocus(modal, e));
 
-/* ---------- search ---------- */
+/* ---------- path quiz ---------- */
+const quizQuestions = [
+  {
+    q: "Что тебе ближе?",
+    options: [
+      { label: "Молитва, закон и дисциплина", scores: { islam: 2 } },
+      { label: "Милосердие, пост и тихая служба", scores: { orthodox: 2 } },
+      { label: "Тишина, созерцание и срединный путь", scores: { buddhism: 2 } },
+      { label: "Свобода, меч и расчёт", scores: { secular: 2 } },
+      { label: "Пока не решил — хочу осмотреться", scores: { neutral: 2 } },
+    ],
+  },
+  {
+    q: "Как ты относишься к мату?",
+    options: [
+      { label: "Для меня это нормально", scores: { secular: 1, neutral: 1 } },
+      { label: "Стараюсь не ругаться", scores: { islam: 1, orthodox: 1, buddhism: 1 } },
+      { label: "Хочу, чтобы за мат наказывали", scores: { islam: 2, orthodox: 2 } },
+    ],
+  },
+  {
+    q: "Твой стиль в бою?",
+    options: [
+      { label: "Держать строй и защищать своих", scores: { orthodox: 1, islam: 1 } },
+      { label: "Избегать лишней крови", scores: { buddhism: 2 } },
+      { label: "Бить первым и добивать", scores: { secular: 2 } },
+      { label: "Пока не лезу в драки", scores: { neutral: 1 } },
+    ],
+  },
+  {
+    q: "Сколько дисциплины ты готов терпеть?",
+    options: [
+      { label: "Каждый день, по расписанию", scores: { islam: 2, orthodox: 1 } },
+      { label: "Умеренно, без фанатизма", scores: { buddhism: 1, orthodox: 1 } },
+      { label: "Минимум правил", scores: { secular: 2, neutral: 1 } },
+    ],
+  },
+  {
+    q: "Кем ты видишь себя в Султанате?",
+    options: [
+      { label: "Правителем и полководцем", scores: { islam: 1, secular: 2 } },
+      { label: "Хранителем и помощником", scores: { orthodox: 2, buddhism: 1 } },
+      { label: "Созерцателем, который учится", scores: { buddhism: 2 } },
+      { label: "Гостем, который ещё выбирает", scores: { neutral: 2 } },
+    ],
+  },
+];
+
+const quizResult = {
+  neutral: { title: "Нейтральный старт", text: "Сначала посмотри мир: три игровых дня без штрафов. Потом выберешь путь.", tab: "neutral" },
+  islam: { title: "Ислам", text: "Строгий путь дисциплины, намаза и Имана. Тебя ждёт Колбиджон.", tab: "islam" },
+  orthodox: { title: "Православие", text: "Путь милосердия, поста и тихой службы. Тебя ждёт Отец Серафим.", tab: "orthodox" },
+  buddhism: { title: "Буддизм", text: "Срединный путь Кармы и созерцания. Начни с /meditate.", tab: "buddhism" },
+  secular: { title: "Светский путь", text: "Воля и меч: Доблесть, гарнизон и закон Султаната. Тебя ждёт Тарик.", tab: "secular" },
+};
+
+const quizBody = $("#quiz-body");
+let quizIndex = 0;
+let quizScores = {};
+
+function renderQuiz() {
+  if (!quizBody) return;
+  if (quizIndex >= quizQuestions.length) {
+    const best = Object.entries(quizScores).sort((a, b) => b[1] - a[1])[0]?.[0] || "neutral";
+    const result = quizResult[best];
+    quizBody.innerHTML = `
+      <p class="quiz-progress">Готово · рекомендация</p>
+      <h4 class="quiz-result-title">${result.title}</h4>
+      <p class="quiz-result-text">${result.text}</p>
+      <div class="quiz-actions">
+        <button class="btn btn-gold" id="quiz-open">Открыть путь <span>→</span></button>
+        <button class="btn btn-ghost" id="quiz-restart">Пройти заново</button>
+      </div>`;
+    $("#quiz-open").addEventListener("click", () => {
+      selectTab($(`#tab-${result.tab}`));
+      $("#faiths").scrollIntoView({ behavior: "smooth" });
+    });
+    $("#quiz-restart").addEventListener("click", () => {
+      quizIndex = 0;
+      quizScores = {};
+      renderQuiz();
+    });
+    return;
+  }
+  const q = quizQuestions[quizIndex];
+  quizBody.innerHTML = `
+    <p class="quiz-progress">Вопрос ${quizIndex + 1} из ${quizQuestions.length}</p>
+    <h4 class="quiz-question">${q.q}</h4>
+    <div class="quiz-options">
+      ${q.options.map((o, i) => `<button class="quiz-option" data-option="${i}">${o.label}</button>`).join("")}
+    </div>`;
+  $$(".quiz-option", quizBody).forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const option = q.options[Number(btn.dataset.option)];
+      Object.entries(option.scores).forEach(([key, value]) => {
+        quizScores[key] = (quizScores[key] || 0) + value;
+      });
+      quizIndex++;
+      renderQuiz();
+    });
+  });
+}
+renderQuiz();
+
+/* ---------- armor calculator ---------- */
+const armorWeight = { none: 0, leather: 0, chain: 1, copper: 2, iron: 2, diamond: 3 };
+const heatWeight = { none: 0, leather: 0, chain: 1, copper: 0, iron: 2, diamond: 3 };
+const calcRoot = $("#armor-calc");
+if (calcRoot) {
+  const slots = $$("[data-slot]", calcRoot);
+  const toggles = $$("[data-toggle]", calcRoot);
+  const weightOut = $("#calc-weight");
+  const heatOut = $("#calc-heat");
+  const badges = $("#calc-badges");
+
+  const saved = (() => {
+    try { return JSON.parse(localStorage.getItem("novi-armor") || "null"); } catch { return null; }
+  })();
+
+  if (saved) {
+    slots.forEach((slot) => { if (saved[slot.dataset.slot]) slot.value = saved[slot.dataset.slot]; });
+    toggles.forEach((toggle) => { toggle.checked = Boolean(saved[toggle.dataset.toggle]); });
+  }
+
+  function chip(kind, text) {
+    return `<span class="calc-chip ${kind}">${text}</span>`;
+  }
+
+  function calcArmor() {
+    let weight = 0;
+    let heat = 0;
+    slots.forEach((slot) => {
+      weight += armorWeight[slot.value] || 0;
+      heat += heatWeight[slot.value] || 0;
+    });
+    const tubeteika = $('[data-toggle="tubeteika"]', calcRoot).checked;
+    const coat = $('[data-toggle="coat"]', calcRoot).checked;
+    const shelter = $('[data-toggle="shelter"]', calcRoot).checked;
+    if (coat) {
+      const chest = $('[data-slot="chest"]', calcRoot).value;
+      weight -= armorWeight[chest] || 0;
+      heat -= heatWeight[chest] || 0;
+      weight = Math.max(0, weight);
+      heat = Math.max(0, heat);
+    }
+
+    weightOut.textContent = weight;
+    heatOut.textContent = heat;
+
+    const out = [];
+    out.push(weight >= 5
+      ? chip("bad", "Вода: тянет на дно")
+      : chip("good", "Вода: держишься"));
+    out.push(weight >= 10
+      ? chip("bad", "Спринт: жжёт сытость")
+      : chip("good", "Спринт: без штрафа"));
+    if (heat >= 6) {
+      out.push(tubeteika
+        ? chip("warn", "Жара: копится, но медленнее")
+        : chip("bad", "Жара: перегрев"));
+    } else {
+      out.push(chip("good", "Жара: не копится"));
+    }
+    if (coat) out.push(chip("good", "Холод: тулуп +2"));
+    else if (shelter) out.push(chip("warn", "Холод: крыша −50%"));
+    else out.push(chip("bad", "Холод: нужен огонь/кожа"));
+
+    badges.innerHTML = out.join("");
+    try {
+      localStorage.setItem("novi-armor", JSON.stringify({
+        ...Object.fromEntries(slots.map((s) => [s.dataset.slot, s.value])),
+        tubeteika, coat, shelter,
+      }));
+    } catch { /* file:// without storage */ }
+  }
+
+  [...slots, ...toggles].forEach((el) => el.addEventListener("change", calcArmor));
+  calcArmor();
+}
+
+/* ---------- search overlay ---------- */
 const searchOverlay = $("#search-overlay");
 const siteSearch = $("#site-search");
 const searchResults = $("#search-results");
 let searchActiveIndex = -1;
 let searchItems = [];
+let lastSearchFocus = null;
 
 const searchIndex = [
   ...searchSections,
@@ -299,8 +544,11 @@ const searchIndex = [
 ];
 
 function openSearch() {
+  if (!searchOverlay.hidden) return;
+  lastSearchFocus = document.activeElement;
   searchOverlay.hidden = false;
   document.body.classList.add("search-open");
+  setPageInert(true);
   siteSearch.value = "";
   renderSearch("");
   setTimeout(() => siteSearch.focus(), 30);
@@ -308,6 +556,16 @@ function openSearch() {
 function closeSearch() {
   searchOverlay.hidden = true;
   document.body.classList.remove("search-open");
+  setPageInert(false);
+  lastSearchFocus?.focus?.();
+}
+function goToSearchResult(item) {
+  closeSearch();
+  const target = document.querySelector(item.href);
+  if (!target) return;
+  target.setAttribute("tabindex", "-1");
+  target.focus({ preventScroll: true });
+  target.scrollIntoView({ behavior: "smooth" });
 }
 function renderSearch(query) {
   const q = query.trim().toLowerCase();
@@ -328,8 +586,7 @@ function renderSearch(query) {
   $$(".search-result", searchResults).forEach((btn) => {
     btn.addEventListener("click", () => {
       const item = searchItems[Number(btn.dataset.index)];
-      closeSearch();
-      document.querySelector(item.href)?.scrollIntoView({ behavior: "smooth" });
+      goToSearchResult(item);
     });
   });
 }
@@ -337,6 +594,7 @@ $("#search-open")?.addEventListener("click", openSearch);
 $("#search-close")?.addEventListener("click", closeSearch);
 siteSearch?.addEventListener("input", () => renderSearch(siteSearch.value));
 searchOverlay?.addEventListener("click", (e) => { if (e.target === searchOverlay) closeSearch(); });
+searchOverlay?.addEventListener("keydown", (e) => trapFocus(searchOverlay, e));
 
 document.addEventListener("keydown", (e) => {
   const tag = document.activeElement?.tagName;
@@ -352,6 +610,7 @@ document.addEventListener("keydown", (e) => {
     return;
   }
   if (e.key === "Escape") {
+    if (mobileNav.classList.contains("open")) closeMobileMenu();
     if (!searchOverlay.hidden) closeSearch();
     if (!modal.hidden) closeModal();
   }

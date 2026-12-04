@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://haffkiin.github.io/novi-svet/sitemap.xml
